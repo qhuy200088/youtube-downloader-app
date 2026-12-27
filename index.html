@@ -39,8 +39,8 @@
   <main class="main-content">
     <!-- Hero / Search Section -->
     <section class="hero-section">
-      <h2 class="hero-title">Tải Video & Âm Thanh YouTube</h2>
-      <p class="hero-subtitle">Hỗ trợ chuyển đổi MP3 lên tới 320kbps, video chất lượng cao MP4 1080p, 720p hoàn toàn miễn phí.</p>
+      <h2 class="hero-title">Tải Video, Nhạc &amp; Playlist YouTube</h2>
+      <p class="hero-subtitle">Hỗ trợ tải video lẻ, Playlist &amp; YouTube Mix sang MP3 320kbps, MP4 1080p hoàn toàn miễn phí.</p>
       
       <div class="search-box-wrapper">
         <div class="search-input-group">
@@ -53,7 +53,8 @@
           <input 
             type="text" 
             id="urlInput" 
-            placeholder="Dán đường dẫn YouTube vào đây... (Ví dụ: https://www.youtube.com/watch?v=...)" 
+            aria-label="Đường dẫn video hoặc playlist YouTube"
+            placeholder="Dán link video hoặc playlist YouTube vào đây..." 
             autocomplete="off"
             spellcheck="false"
           >
@@ -84,7 +85,10 @@
             <span id="videoDuration" class="duration-badge">0:00</span>
           </div>
           <div class="video-details">
-            <h3 id="videoTitle" class="video-title">Tên video YouTube</h3>
+            <div class="video-title-row">
+              <span id="playlistBadge" class="playlist-badge hidden">PLAYLIST</span>
+              <h3 id="videoTitle" class="video-title">Tên video YouTube</h3>
+            </div>
             <div class="meta-row">
               <span class="channel-badge" id="videoUploader">
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
@@ -102,6 +106,25 @@
               </span>
             </div>
           </div>
+        </div>
+
+        <!-- Playlist Track Selection Panel -->
+        <div id="playlistPanel" class="playlist-panel hidden">
+          <div class="playlist-toolbar">
+            <div class="playlist-summary">
+              <span id="playlistSelectedCount" class="playlist-count">Đã chọn 0 / 0 bài</span>
+              <span id="playlistLimitHint" class="playlist-limit-hint hidden">(tối đa 50 bài mỗi lần)</span>
+            </div>
+            <div class="playlist-bulk-actions">
+              <button type="button" id="btnSelectAll" class="btn-chip">Chọn tất cả</button>
+              <button type="button" id="btnSelectTop10" class="btn-chip hidden">10 bài đầu</button>
+              <button type="button" id="btnDeselectAll" class="btn-chip">Bỏ chọn</button>
+            </div>
+          </div>
+          <div id="playlistItems" class="playlist-items" role="list">
+            <!-- Dynamically populated -->
+          </div>
+          <p class="playlist-tip">Chọn các bài muốn tải rồi bấm nút <strong>Download</strong> màu xanh ở bảng định dạng bên dưới (chọn từ 2 bài trở lên sẽ tự nén thành 1 file <code>.zip</code>).</p>
         </div>
 
         <!-- Format Selection Container (Screenshots matching UI) -->
@@ -222,6 +245,10 @@
         </div>
 
         <p id="modalStatusText" class="modal-status-text">Đang kết nối tới YouTube...</p>
+
+        <div id="modalRunningActions" class="modal-running-actions hidden">
+          <button type="button" id="btnCancelDownload" class="btn-cancel-task">Hủy tải</button>
+        </div>
 
         <!-- Completed Actions -->
         <div id="modalCompletedActions" class="modal-completed-actions hidden">

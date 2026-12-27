@@ -10,6 +10,9 @@
   - **Tab Audio**: MP3 chất lượng cao 320kbps, 256kbps, 192kbps, 128kbps.
   - **Tab Video**: 1080p Full HD (.mp4), 720p (.mp4), 480p, 360p, 240p, 144p.
   - **Tab Other**: Lossless WAV (.wav), FLAC (.flac), M4A (.m4a), WebM (.webm).
+- **Hỗ trợ Playlist & YouTube Mix (`RD...`)**:
+  - Phân tích nhanh danh sách phát (tối đa 50 bài mỗi lần), cho phép tick chọn từng bài, `Chọn tất cả`, `10 bài đầu`, `Bỏ chọn` hoặc `Chỉ bài này`.
+  - Chọn từ 2 bài trở lên sẽ tự động đóng gói thành 1 file `.zip` giữ nguyên thứ tự bài; chọn 1 bài sẽ tải thẳng file `.mp3` / `.mp4`.
 - **Giao diện chuẩn mẫu**:
   - Thanh tab chuyển đổi nhanh: `Audio`, `Video`, `Other` với biểu tượng màu sắc nổi bật.
   - Bảng danh sách `File type` | `Format` (Auto) | `Action` với nút bấm màu xanh lá cây `Download`.

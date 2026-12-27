@@ -310,6 +310,31 @@ body {
   justify-content: center;
 }
 
+.video-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.video-title-row .video-title {
+  margin-bottom: 0;
+}
+
+.playlist-badge {
+  display: inline-flex;
+  align-items: center;
+  background: #c2185b;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  margin-top: 3px;
+}
+
 .video-title {
   font-size: 1.1rem;
   font-weight: 600;
@@ -334,6 +359,211 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+}
+
+/* Playlist Track Panel */
+.playlist-panel {
+  border-bottom: 1px solid var(--border-color);
+  background: #fafbfc;
+  padding: 16px 20px;
+}
+
+.playlist-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.playlist-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.playlist-count {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.playlist-limit-hint {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.playlist-bulk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-chip {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  min-height: 34px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-chip:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.btn-chip:focus-visible,
+.btn-only-one:focus-visible,
+.btn-cancel-task:focus-visible,
+.btn-download-action:focus-visible,
+.tab-btn:focus-visible {
+  outline: 2px solid #c2185b;
+  outline-offset: 2px;
+}
+
+.playlist-items {
+  max-height: 320px;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+}
+
+.playlist-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background-color 0.12s ease;
+}
+
+.playlist-row:last-child {
+  border-bottom: none;
+}
+
+.playlist-row:hover {
+  background: #f8fafc;
+}
+
+.playlist-row.selected {
+  background: #fdf2f8;
+}
+
+.playlist-check-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.playlist-checkbox {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  accent-color: #c2185b;
+  cursor: pointer;
+}
+
+.playlist-index {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748b;
+  width: 24px;
+  min-width: 24px;
+  text-align: right;
+}
+
+.playlist-item-thumb {
+  width: 64px;
+  height: 36px;
+  min-width: 64px;
+  border-radius: 4px;
+  object-fit: cover;
+  background: #111;
+}
+
+.playlist-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.playlist-item-title {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #1e293b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.playlist-item-meta {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.btn-only-one {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  border-radius: 4px;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  min-height: 32px;
+  transition: all 0.15s ease;
+}
+
+.btn-only-one:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.playlist-tip {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+.btn-download-action:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.modal-running-actions {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.btn-cancel-task {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #be123c;
+  border-radius: var(--radius-sm);
+  padding: 8px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-cancel-task:hover {
+  background: #ffe4e6;
 }
 
 /* Converter Box & Tabs - Replicating Screenshots */
@@ -859,7 +1089,32 @@ body {
     aspect-ratio: 16 / 9;
   }
 
-  .video-title {
+  .video-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.video-title-row .video-title {
+  margin-bottom: 0;
+}
+
+.playlist-badge {
+  display: inline-flex;
+  align-items: center;
+  background: #c2185b;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  margin-top: 3px;
+}
+
+.video-title {
     font-size: 0.98rem;
   }
 
@@ -952,5 +1207,38 @@ body {
 
   .modal-body {
     padding: 18px 14px;
+  }
+
+  /* Playlist panel on mobile */
+  .playlist-panel {
+    padding: 12px 10px;
+  }
+
+  .playlist-row {
+    gap: 8px;
+    padding: 10px 8px;
+  }
+
+  .playlist-index {
+    display: none;
+  }
+
+  .playlist-item-thumb {
+    width: 56px;
+    height: 32px;
+    min-width: 56px;
+  }
+
+  .btn-chip,
+  .btn-only-one {
+    min-height: 38px;
+    padding: 6px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
